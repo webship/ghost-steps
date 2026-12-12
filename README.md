@@ -555,6 +555,10 @@ its `Scenario:`; the paths of `cucumber.js` are left out when the command line
 names any); `FEATURES=tests/features/tags.feature npx cucumber-js` runs a
 subset too; `CUCUMBER_TAGS=@critical npx cucumber-js` runs a lane.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT
