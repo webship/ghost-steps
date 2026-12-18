@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/ghost-steps",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "description": "Cucumber step definitions for testing Ghost sites with webship-js.",
   "main": "tests/step-definitions/ghost.steps.js",
   "files": [

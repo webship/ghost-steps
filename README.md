@@ -2,6 +2,10 @@
 
 # ghost-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/ghost-steps) · [GitHub](https://github.com/webship/ghost-steps) · [Issues](https://github.com/webship/ghost-steps/issues) · [Releases](https://github.com/webship/ghost-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/ghost-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Ghost sites with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -206,8 +210,12 @@ same links).
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/ghost-steps
+npm install --save-dev webship-js @webship-js/ghost-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-ghost`](https://webship.co/docs/webship-workspace/1.0.x/plugins/ghost) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-ghost#install).
 
 ## Quick start
 
@@ -264,6 +272,20 @@ The reference features use the titles, tags, members and accounts of that test
 site ("Travel diary 8", the tag "Guides", "member@example.com"). When you copy
 a feature, replace those values with the content of your site. The steps carry
 no site data: every title, label and address is a parameter.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Ghost (the build makes them with its own tools).
+
+| User | Role in Ghost | What they can do |
+| --- | --- | --- |
+| `owner` | Owner | Everything, incl. billing and ownership transfer |
+| `administrator` | Administrator | Site settings, staff and members |
+| `editor` | Editor | Edits and publishes every post, invites authors/contributors |
+| `author` | Author | Writes and publishes own posts |
+| `contributor` | Contributor | Writes own drafts, cannot publish |
+
+Roles as Ghost documents them: https://ghost.org/help/managing-staff-user-profiles/
 
 ## Accounts
 
